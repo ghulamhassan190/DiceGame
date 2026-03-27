@@ -1,0 +1,270 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#main{
+  background-image: linear-gradient(45deg,#b42831,#6f2e70);
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#mainbox{
+  height: 60%;
+  width: 60%;
+  background-color: white;
+  border-radius: 20px;
+  display: flex;
+  position: relative;
+
+}
+.player{
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background-color: #aa6e94;
+  align-items: center;
+}
+
+.active{
+  background-color: #d1a5b4;
+
+}
+
+
+.detailsAndTotalScore{
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.detailsAndTotalScore h3{
+  font-size: 40px;
+}
+.detailsAndTotalScore h1{
+  font-size: 60px;
+}
+.turnScore{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  background-color: #b83c60;
+  padding: 10px 35px;
+  border-radius: 10px;
+}
+#centerArea{
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
+  position: absolute;
+  height: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.btn{
+  background-color: #fff;
+  border-radius: 20px;
+  text-align: center;
+  padding: 10px 20px;
+}
+#image #img{
+  width: 80px;
+  height: 80px;
+  position: relative;
+  left: 35%;
+}
+
+#LeaderBoard{
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#leaderBoardModel{
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgb(0, 0, 0,0.8);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.modalOff{
+  display: none !important;
+}
+/* Modal backdrop */
+#modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(2,6,23,0.45); /* dark translucent backdrop */
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+/* Modal card */
+#modal > .modal-card {
+  width: 360px;
+  max-width: 100%;
+  background: linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+  border: 1px solid #e6eef8;
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(11,18,32,0.18);
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* Title */
+#modal .title {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+}
+
+/* Reset and container for list */
+#modal ul {
+  list-style: none;
+  padding: 8px;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+/* Item */
+#modal li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #eef5fb;
+  border-radius: 10px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+/* Hover */
+#modal li:hover,
+#modal li:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(11,18,32,0.08);
+}
+
+/* Rank badge */
+#modal .rank {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #0b1220;
+  background: linear-gradient(180deg,#f8fafc,#eef6ff);
+  border: 1px solid #e6eef8;
+  font-size: 0.95rem;
+}
+
+/* Avatar */
+#modal .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(11,18,32,0.06);
+}
+
+/* Info */
+#modal .item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#modal .name {
+  font-weight: 600;
+  color: #071133;
+  font-size: 0.95rem;
+}
+#modal .meta {
+  font-size: 0.79rem;
+  color: #6b7280;
+}
+
+/* Score */
+#modal .value {
+  font-weight: 700;
+  color: #0b1220;
+  font-size: 0.95rem;
+  margin-left: 8px;
+}
+/* Modal: full-screen center with responsive card */
+#leaderBoardModel { align-items: center; padding: 16px; }
+#modal { position: relative; inset: auto; background: transparent; padding: 0; }
+#modal > .modal-card {
+  width: min(92vw, 640px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 16px;
+}
+
+/* Make leaderboard list compact on small screens */
+#modal ul { gap: 8px; }
+#modal li { padding: 8px; }
+
+/* Layout: stack players vertically on small widths */
+@media (max-width: 900px) {
+  #mainbox {
+    width: 92%;
+    height: auto;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+  .player { width: 100%; padding: 14px; }
+  #centerArea {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+  }
+  #image img { width: 64px; height: 64px; left: 0; }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .detailsAndTotalScore h3 { font-size: 22px; }
+  .detailsAndTotalScore h1 { font-size: 36px; }
+  .turnScore { font-size: 20px; padding: 8px 16px; }
+  .btn { padding: 8px 12px; font-size: 14px; border-radius: 12px; }
+  #LeaderBoard { top: 12px; right: 12px; padding: 8px 12px; }
+  #modal > .modal-card { padding: 12px; width: 96vw; }
+}
+
+/* Larger screens: center content with max width */
+@media (min-width: 901px) {
+  #mainbox { width: 900px; height: 60vh; }
+  #centerArea { width: 320px; }
+}

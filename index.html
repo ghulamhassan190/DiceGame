@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="leaderBoardModel" class="modalOff">
+   <div id="modal">
+    <h1 class="title">LeaderBoard</h1>
+    <ul>
+      <li>
+        <div class="rank">1</div>
+        <img class="avatar" src="avatar1.jpg" alt="">
+        <div class="item-info">
+          <div class="name">Ayesha Khan</div>
+          <div class="meta">Level 12 • 3d ago</div>
+        </div>
+        <div class="value">4,520</div>
+      </li>
+      <!-- more items -->
+    </ul>
+  </div>
+</div>
+
+  </div>
+  <div id="main">
+    <button id="LeaderBoard">LeaderBoard</button>
+    <div id="mainbox">
+      <div class="player " id="player1">
+       <div class="detailsAndTotalScore">
+          <h3 id="playerNameOne">player 1</h3>
+          <h1 id="player1TotalUI">0</h1>
+
+        </div>
+        <div class="turnScore">
+          <p>currunt</p>
+          <p id="curruntScoreValue">0</p>
+        </div>
+      </div>
+      <div class="player" id="player2">
+        <div class="detailsAndTotalScore">
+          <h3 id="playerNameTwo">player 2</h3>
+          <h1 id="player2TotalUI">0</h1>
+
+        </div>
+        <div class="turnScore">
+          <p>currunt</p>
+          <p id="curruntScoreValue2">0</p>
+        </div>
+      </div>
+
+      <div id="centerArea">
+          <div class="btn" onclick="newGameHandler()">New Game</div>
+          <div id="image">
+            <img  id="img"src="" alt="">
+          </div>
+          <div class="btn" onclick="rollDiceHandler()">Roll Dice</div>
+          <div class="btn" onclick="holdDiceHandler()">Hold</div>
+      </div>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+
+</html>
